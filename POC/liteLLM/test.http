@@ -1,0 +1,27 @@
+@baseUrl = http://127.0.0.1:4000
+
+### 验证 OpenAI 聊天接口
+POST {{baseUrl}}/v1/chat/completions
+Authorization: Bearer {{$processEnv LITELLM_MASTER_KEY}}
+Content-Type: application/json
+
+{
+  "model": "aim-poc-openai",
+  "messages": [
+    { "role": "user", "content": "你好" }
+  ],
+  "max_tokens": 16,
+  "stream": false
+}
+
+
+### 直连
+POST http://127.0.0.1:8081/v1/chat/completions
+Authorization: Bearer local-fake-key
+Content-Type: application/json
+
+{
+  "model": "gpt-4o-mini",
+  "messages": [{ "role": "user", "content": "你好" }],
+  "stream": false
+}

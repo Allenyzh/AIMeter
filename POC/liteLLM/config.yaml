@@ -1,0 +1,11 @@
+model_list:
+  - model_name: aim-poc-openai
+    litellm_params:
+      model: openai/gpt-4o-mini
+      api_base: http://fake-upstream:8080/v1
+      api_key: local-fake-key
+  - model_name: aim-poc-anthropic
+    litellm_params:
+      model: anthropic/claude-sonnet-4-20250514
+      api_base: http://fake-upstream:8080
+      api_key: local-fake-key
